@@ -78,7 +78,9 @@ The root `Dockerfile` is also supported if you prefer a Docker web service. Rend
 
 ## D. Add TigerGraph/MCP later
 
-The hosted app currently uses the deterministic local adapter, so no secrets are required. To connect a live graph:
+The hosted app currently uses the deterministic local adapter, so no secrets are required. For a local real-data loader, set `HHGOA_DATA` to the extracted `HHGOA_IEEE` directory; do not commit that folder or credentials. The exact spelling is `HHGOA_IEEE` (with `IEEE`, not `JEE`).
+
+To connect a live graph:
 
 1. Create the graph using [`graph/README.md`](graph/README.md).
 2. Add these Render environment variables in the service settings:
