@@ -1,0 +1,57 @@
+# Demo data for the TRACE graph.
+# The Docker Compose file mounts this graph directory at:
+#   /home/tigergraph/trace-graph
+# Run after schema.gsql has created HHGOA_IEEE.
+
+USE GRAPH HHGOA_IEEE
+
+CREATE LOADING JOB load_trace_demo FOR GRAPH HHGOA_IEEE {
+  DEFINE FILENAME customers = "/home/tigergraph/trace-graph/data/customers.csv";
+  DEFINE FILENAME cards = "/home/tigergraph/trace-graph/data/cards.csv";
+  DEFINE FILENAME devices = "/home/tigergraph/trace-graph/data/devices.csv";
+  DEFINE FILENAME ips = "/home/tigergraph/trace-graph/data/ips.csv";
+  DEFINE FILENAME merchants = "/home/tigergraph/trace-graph/data/merchants.csv";
+  DEFINE FILENAME linked_accounts = "/home/tigergraph/trace-graph/data/linked_accounts.csv";
+  DEFINE FILENAME transactions = "/home/tigergraph/trace-graph/data/transactions.csv";
+  DEFINE FILENAME cases = "/home/tigergraph/trace-graph/data/cases.csv";
+  DEFINE FILENAME evidence = "/home/tigergraph/trace-graph/data/evidence.csv";
+  DEFINE FILENAME decisions = "/home/tigergraph/trace-graph/data/decisions.csv";
+  DEFINE FILENAME uses = "/home/tigergraph/trace-graph/data/uses.csv";
+  DEFINE FILENAME seen_on = "/home/tigergraph/trace-graph/data/seen_on.csv";
+  DEFINE FILENAME connects_via = "/home/tigergraph/trace-graph/data/connects_via.csv";
+  DEFINE FILENAME authorized_at = "/home/tigergraph/trace-graph/data/authorized_at.csv";
+  DEFINE FILENAME shares_signal = "/home/tigergraph/trace-graph/data/shares_signal.csv";
+  DEFINE FILENAME initiated = "/home/tigergraph/trace-graph/data/initiated.csv";
+  DEFINE FILENAME at_merchant = "/home/tigergraph/trace-graph/data/at_merchant.csv";
+  DEFINE FILENAME involves = "/home/tigergraph/trace-graph/data/involves.csv";
+  DEFINE FILENAME reviews = "/home/tigergraph/trace-graph/data/reviews.csv";
+  DEFINE FILENAME has_evidence = "/home/tigergraph/trace-graph/data/has_evidence.csv";
+  DEFINE FILENAME decides = "/home/tigergraph/trace-graph/data/decides.csv";
+  DEFINE FILENAME links_device = "/home/tigergraph/trace-graph/data/links_device.csv";
+
+  LOAD customers TO VERTEX Customer VALUES($"id", $"name", $"customer_id", $"risk_score", $"baseline") USING HEADER="true", SEPARATOR=",";
+  LOAD cards TO VERTEX Card VALUES($"token", $"last4") USING HEADER="true", SEPARATOR=",";
+  LOAD devices TO VERTEX Device VALUES($"id", $"first_seen") USING HEADER="true", SEPARATOR=",";
+  LOAD ips TO VERTEX IPAddress VALUES($"address") USING HEADER="true", SEPARATOR=",";
+  LOAD merchants TO VERTEX Merchant VALUES($"id", $"name", $"category") USING HEADER="true", SEPARATOR=",";
+  LOAD linked_accounts TO VERTEX LinkedAccount VALUES($"id", $"customer_id") USING HEADER="true", SEPARATOR=",";
+  LOAD transactions TO VERTEX Transaction VALUES($"id", $"customer_id", $"amount", $"risk_score", $"occurred_at", $"merchant_id") USING HEADER="true", SEPARATOR=",";
+  LOAD cases TO VERTEX FraudCase VALUES($"id", $"customer_id", $"status", $"suspected_pattern", $"risk_score", $"confidence", $"summary", $"outcome", $"sar_status", $"updated_at") USING HEADER="true", SEPARATOR=",";
+  LOAD evidence TO VERTEX Evidence VALUES($"id", $"case_id", $"category", $"source", $"excerpt", $"confidence", $"observed_at") USING HEADER="true", SEPARATOR=",";
+  LOAD decisions TO VERTEX AgentDecision VALUES($"id", $"case_id", $"action", $"rationale", $"approval_route", $"status", $"created_at") USING HEADER="true", SEPARATOR=",";
+
+  LOAD uses TO EDGE Uses VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD seen_on TO EDGE SeenOn VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD connects_via TO EDGE ConnectsVia VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD authorized_at TO EDGE AuthorizedAt VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD shares_signal TO EDGE SharesSignal VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD initiated TO EDGE Initiated VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD at_merchant TO EDGE AtMerchant VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD involves TO EDGE Involves VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD reviews TO EDGE Reviews VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD has_evidence TO EDGE HasEvidence VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD decides TO EDGE Decides VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+  LOAD links_device TO EDGE LinksDevice VALUES($"from_id", $"to_id") USING HEADER="true", SEPARATOR=",";
+}
+
+RUN LOADING JOB load_trace_demo

@@ -1,0 +1,4 @@
+id,name,customer_id,risk_score,baseline
+CUS-10482,Maya Chen,CUS-10482,0.94,0.31
+CUS-08831,Jon Bell,CUS-08831,0.81,0.28
+CUS-12007,Priya Nair,CUS-12007,0.97,0.34

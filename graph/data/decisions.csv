@@ -1,0 +1,3 @@
+id,case_id,action,rationale,approval_route,status,created_at
+HHGOA-2401-D01,HHGOA-2401,request_device_verification,"Confidence is below the action threshold",Automated policy control,recommended,2026-09-18 09:20:00
+HHGOA-2403-D01,HHGOA-2403,block_card,"Connected transfer and prior case support containment",Fraud Ops Lead,recommended,2026-09-18 09:25:00

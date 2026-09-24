@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="description" content="TRACE — an agentic fraud investigation command center powered by connected graph evidence." />
+    <title>TRACE · Fraud investigation command center</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <div class="brand-name">TRACE</div>
+            <div class="brand-caption">Fraud intelligence</div>
+          </div>
+        </div>
+
+        <div class="workspace-pill">
+          <div class="workspace-avatar">T</div>
+          <div class="workspace-copy">
+            <strong>TigerGraph · HHGOA</strong>
+            <span>Local demo workspace</span>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+
+        <div class="nav-section-label">Workspace</div>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <button class="nav-item active" data-route="overview">
+            <span class="nav-icon">⌂</span><span>Investigation desk</span><span class="nav-count" id="nav-open-count">—</span>
+          </button>
+          <button class="nav-item" data-route="memory">
+            <span class="nav-icon">◌</span><span>Case memory</span>
+          </button>
+          <button class="nav-item" data-route="graph">
+            <span class="nav-icon">⌘</span><span>Graph explorer</span>
+          </button>
+          <button class="nav-item" data-route="policies">
+            <span class="nav-icon">◈</span><span>Policy center</span>
+          </button>
+        </nav>
+
+        <div class="nav-section-label nav-section-spaced">Evaluation</div>
+        <nav class="primary-nav" aria-label="Evaluation navigation">
+          <button class="nav-item" data-route="benchmark">
+            <span class="nav-icon">▦</span><span>20-case benchmark</span>
+            <span class="nav-count accent-count" id="nav-benchmark-count">0/20</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="system-status">
+            <span class="status-pulse"></span>
+            <div><strong>All systems nominal</strong><span>TigerGraph adapter connected</span></div>
+          </div>
+          <button class="reset-button" data-action="reset-demo"><span>↻</span> Reset demo state</button>
+          <div class="version-label">TRACE v1.0 · local-mock</div>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="topbar-context">
+            <span class="topbar-kicker">Fraud operations</span>
+            <span class="topbar-divider">/</span>
+            <span id="topbar-page">Investigation desk</span>
+          </div>
+          <div class="topbar-actions">
+            <div class="live-indicator"><span class="status-pulse"></span> Agent online</div>
+            <button class="icon-button" aria-label="Notifications" data-action="notifications"><span>♢</span><i></i></button>
+            <div class="operator-avatar">OP</div>
+            <div class="operator-copy"><strong>Operator</strong><span>Fraud Ops · mock</span></div>
+          </div>
+        </header>
+
+        <main id="main-content" class="main-content" tabindex="-1">
+          <div class="loading-state"><div class="loading-spinner"></div><span>Loading investigation workspace…</span></div>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <div id="modal-root"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

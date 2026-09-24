@@ -1,0 +1,4 @@
+id,customer_id,amount,risk_score,occurred_at,merchant_id
+TX-2401,CUS-10482,1280.00,0.94,2026-09-18 08:42:00,northstar-digital
+TX-2402,CUS-08831,214.50,0.81,2026-09-18 08:51:00,marketline-outlet
+TX-2403,CUS-12007,8450.00,0.97,2026-09-18 09:05:00,quickbridge-transfer

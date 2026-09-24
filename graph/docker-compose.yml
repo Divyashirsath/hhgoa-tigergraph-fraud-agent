@@ -1,0 +1,21 @@
+services:
+  tigergraph:
+    image: tigergraph/tigergraph:4.2.5
+    container_name: trace-tigergraph
+    restart: unless-stopped
+    ports:
+      - "14022:22"
+      - "9000:9000"
+      - "14240:14240"
+    volumes:
+      - trace-tg-data:/home/tigergraph
+      - ./:/home/tigergraph/trace-graph:ro
+    ulimits:
+      nofile:
+        soft: 1000000
+        hard: 1000000
+    tty: true
+    stdin_open: true
+
+volumes:
+  trace-tg-data:

@@ -1,0 +1,119 @@
+# TRACE / HHGOA_IEEE graph schema
+# Run once in a fresh TigerGraph database. The graph is intentionally explicit:
+# customers, payment instruments, connected devices, transactions, cases, evidence,
+# and decisions can be traversed without sending raw tables to an LLM.
+
+CREATE VERTEX Customer (
+  PRIMARY_ID id STRING,
+  name STRING,
+  customer_id STRING,
+  risk_score DOUBLE,
+  baseline DOUBLE
+);
+
+CREATE VERTEX Card (
+  PRIMARY_ID token STRING,
+  last4 STRING
+);
+
+CREATE VERTEX Device (
+  PRIMARY_ID id STRING,
+  first_seen DATETIME
+);
+
+CREATE VERTEX IPAddress (
+  PRIMARY_ID address STRING
+);
+
+CREATE VERTEX Merchant (
+  PRIMARY_ID id STRING,
+  name STRING,
+  category STRING
+);
+
+CREATE VERTEX LinkedAccount (
+  PRIMARY_ID id STRING,
+  customer_id STRING
+);
+
+CREATE VERTEX Transaction (
+  PRIMARY_ID id STRING,
+  customer_id STRING,
+  amount DOUBLE,
+  risk_score DOUBLE,
+  occurred_at DATETIME,
+  merchant_id STRING
+);
+
+CREATE VERTEX FraudCase (
+  PRIMARY_ID id STRING,
+  customer_id STRING,
+  status STRING,
+  suspected_pattern STRING,
+  risk_score DOUBLE,
+  confidence DOUBLE,
+  summary STRING,
+  outcome STRING,
+  sar_status STRING,
+  updated_at DATETIME
+);
+
+CREATE VERTEX Evidence (
+  PRIMARY_ID id STRING,
+  case_id STRING,
+  category STRING,
+  source STRING,
+  excerpt STRING,
+  confidence DOUBLE,
+  observed_at DATETIME
+);
+
+CREATE VERTEX AgentDecision (
+  PRIMARY_ID id STRING,
+  case_id STRING,
+  action STRING,
+  rationale STRING,
+  approval_route STRING,
+  status STRING,
+  created_at DATETIME
+);
+
+CREATE UNDIRECTED EDGE Uses (FROM Customer, TO Card);
+CREATE UNDIRECTED EDGE SeenOn (FROM Card, TO Device);
+CREATE UNDIRECTED EDGE ConnectsVia (FROM Device, TO IPAddress);
+CREATE UNDIRECTED EDGE AuthorizedAt (FROM Card, TO Merchant);
+CREATE UNDIRECTED EDGE SharesSignal (FROM Card, TO LinkedAccount);
+CREATE UNDIRECTED EDGE Initiated (FROM Customer, TO Transaction);
+CREATE UNDIRECTED EDGE AtMerchant (FROM Transaction, TO Merchant);
+CREATE UNDIRECTED EDGE Involves (FROM FraudCase, TO Customer);
+CREATE UNDIRECTED EDGE Reviews (FROM FraudCase, TO Transaction);
+CREATE UNDIRECTED EDGE HasEvidence (FROM FraudCase, TO Evidence);
+CREATE UNDIRECTED EDGE Decides (FROM FraudCase, TO AgentDecision);
+CREATE UNDIRECTED EDGE LinksDevice (FROM FraudCase, TO Device);
+CREATE UNDIRECTED EDGE RelatedTo (FROM FraudCase, TO FraudCase);
+
+CREATE GRAPH HHGOA_IEEE (
+  Customer,
+  Card,
+  Device,
+  IPAddress,
+  Merchant,
+  LinkedAccount,
+  Transaction,
+  FraudCase,
+  Evidence,
+  AgentDecision,
+  Uses,
+  SeenOn,
+  ConnectsVia,
+  AuthorizedAt,
+  SharesSignal,
+  Initiated,
+  AtMerchant,
+  Involves,
+  Reviews,
+  HasEvidence,
+  Decides,
+  LinksDevice,
+  RelatedTo
+);

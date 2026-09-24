@@ -1,0 +1,4 @@
+id,customer_id,status,suspected_pattern,risk_score,confidence,summary,outcome,sar_status,updated_at
+HHGOA-2401,CUS-10482,investigating,account_takeover,0.94,0.63,"New device and velocity spike require review",,not_required,2026-09-18 09:10:00
+HHGOA-2402,CUS-08831,awaiting_evidence,card_testing,0.81,0.42,"Multiple low-value authorizations need verification",,not_required,2026-09-18 09:12:00
+HHGOA-2403,CUS-12007,action_ready,mule_ring,0.97,0.88,"Transfer path shares a beneficiary with a confirmed case",,under_review,2026-09-18 09:15:00

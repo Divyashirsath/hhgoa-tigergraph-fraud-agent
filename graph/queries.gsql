@@ -1,0 +1,53 @@
+# Installed investigation queries for the TRACE agent.
+# Run after schema.gsql and demo_loading_job.gsql.
+
+USE GRAPH HHGOA_IEEE
+SET syntax_version="v2"
+
+CREATE QUERY case_neighborhood (VERTEX<FraudCase> c) {
+  start = {c};
+  customers = SELECT tgt
+    FROM start:s -(Involves:e)- Customer:tgt;
+  transactions = SELECT tgt
+    FROM start:s -(Reviews:e)- Transaction:tgt;
+  merchants = SELECT tgt
+    FROM transactions:s -(AtMerchant:e)- Merchant:tgt;
+  evidence = SELECT tgt
+    FROM start:s -(HasEvidence:e)- Evidence:tgt;
+  decisions = SELECT tgt
+    FROM start:s -(Decides:e)- AgentDecision:tgt;
+  devices = SELECT tgt
+    FROM start:s -(LinksDevice:e)- Device:tgt;
+
+  PRINT customers, transactions, merchants, evidence, decisions, devices;
+}
+
+CREATE QUERY shared_device_entities (VERTEX<Device> d) {
+  start = {d};
+  cards = SELECT tgt
+    FROM start:s -(SeenOn:e)- Card:tgt;
+  customers = SELECT tgt
+    FROM cards:s -(Uses:e)- Customer:tgt;
+  linked_accounts = SELECT tgt
+    FROM cards:s -(SharesSignal:e)- LinkedAccount:tgt;
+  addresses = SELECT tgt
+    FROM start:s -(ConnectsVia:e)- IPAddress:tgt;
+
+  PRINT cards, customers, linked_accounts, addresses;
+}
+
+CREATE QUERY customer_case_history (VERTEX<Customer> customer) {
+  start = {customer};
+  cases = SELECT tgt
+    FROM start:s -(Involves:e)- FraudCase:tgt;
+  cards = SELECT tgt
+    FROM start:s -(Uses:e)- Card:tgt;
+  devices = SELECT tgt
+    FROM cards:s -(SeenOn:e)- Device:tgt;
+
+  PRINT cases, cards, devices;
+}
+
+INSTALL QUERY case_neighborhood
+INSTALL QUERY shared_device_entities
+INSTALL QUERY customer_case_history

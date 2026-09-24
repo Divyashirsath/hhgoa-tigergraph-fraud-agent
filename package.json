@@ -1,0 +1,16 @@
+{
+  "name": "trace-fraud-investigation-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A runnable TigerGraph-ready agentic fraud investigation command center.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "reset": "node scripts/reset-demo.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
